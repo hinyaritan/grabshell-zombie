@@ -5,6 +5,30 @@ hardware/behaviour specification excavated from the stock v1.3.4
 firmware dump and public sources. No stock or PR library code is
 linked; behaviour is re-implemented from the traced specification.
 
+## Building
+
+This is a standard QMK keyboard folder. You need QMK firmware
+**0.23.0** (0.24+ removed the legacy I2C API this code uses):
+
+1. Place this folder at `keyboards/grabshell_cr` in a QMK 0.23.0
+   checkout (copy or symlink).
+2. Build: `qmk compile -kb grabshell_cr -km default`
+   (or `-km dvorak`).
+3. The resulting `.bin` is the app-region image (flashed at
+   0x08002000 via DFU). Flashing and recovery procedures are in
+   the repository's `docs/backup-and-restore.md`; read
+   [BRICK-DECISION-TREE.md](BRICK-DECISION-TREE.md) first.
+
+Notes:
+
+- The custom linker script in `ld/` is part of the build: it pins
+  the bootloader configuration record at 0x0800F000 (see Safety
+  below). Do not move or rename it.
+- Any arm-none-eabi toolchain supported by QMK 0.23 can build
+  this. Matching the stock firmware's build fingerprint
+  (GCC 10.1 etc.) is a separate topic, covered in the
+  repository's `docs/build-environment.md`.
+
 ## Project rules (set by the user, 2026-11-29)
 
 - **The final reference is the product binary** (the stock v1.3.4

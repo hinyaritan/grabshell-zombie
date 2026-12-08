@@ -1,4 +1,6 @@
 # GRAB-01 clean-room reimplementation (work in progress)
+# The custom linker script in ld/ is required: it pins the
+# bootloader configuration record at 0x0800F000 (see readme.md).
 MCU = STM32F103
 BOOTLOADER = stm32duino
 
